@@ -10,7 +10,6 @@ public class GhostAIController : MonoBehaviour
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private PlayerCharacter _target;
     [SerializeField] private SightPerception _sightPerception;
-
     public BehaviorGraphAgent BehaviorGraphAgent => _behaviorGraphAgent;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public PlayerCharacter Target => _target;
@@ -41,5 +40,14 @@ public class GhostAIController : MonoBehaviour
 
         yield return new WaitForEndOfFrame();
         gameObject.SetActive(false);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            PlayerCharacter player = collision.gameObject.GetComponent<PlayerCharacter>();
+            player?.Death();
+        }
     }
 }

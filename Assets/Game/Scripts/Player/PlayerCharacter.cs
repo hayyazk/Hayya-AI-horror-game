@@ -26,6 +26,11 @@ public class PlayerCharacter : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
+    public void Death()
+    {
+        print("BOO!");
+    }
+
     public void SetIsHiding(bool isHiding)
     {
         IsHiding = isHiding;
