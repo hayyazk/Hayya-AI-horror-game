@@ -119,6 +119,65 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &98534297
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 98534299}
+  - component: {fileID: 98534298}
+  m_Layer: 0
+  m_Name: KillerJumpscareEvent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &98534298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 98534297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be320a3e5d3101b48851b5ed37eb29a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _id: KillerJumpscareEvent
+  _isOneTime: 1
+  OnEventTriggered:
+    m_PersistentCalls:
+      m_Calls: []
+  OnEventFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  _killerAnimator: {fileID: 4243727515679640541}
+  _jumpscarePosition: {fileID: 841007973}
+  _player: {fileID: 2040279567}
+  _cameraDistance: 2
+  _deathDelay: 1.5
+  _aiController: {fileID: 4243727515679640535}
+  _killerObject: {fileID: 4243727515679640526}
+--- !u!4 &98534299
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 98534297}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.11141062, y: 0.00000047683716, z: -4.051581}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &173248015
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1282,7 +1341,7 @@ Transform:
   m_GameObject: {fileID: 841007972}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 1.6, z: 1}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2688,8 +2747,8 @@ MonoBehaviour:
   _acceleration: 0.5
   _jumpPower: 2
   _squatSpeed: 0.5
-  _standHeight: 2
-  _squatHeight: 1
+  _standHeight: 1.8
+  _squatHeight: 0.9
   _squatTransitionSpeed: 0.2
   _lookPosition: {fileID: 1530861965}
   _characterController: {fileID: 2040279563}
@@ -3074,6 +3133,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!95 &4243727515679640541 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8968709200646870499, guid: f5dd0c430879699469a17c4a3b14c6af, type: 3}
+  m_PrefabInstance: {fileID: 4243727515679640524}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3098,3 +3162,4 @@ SceneRoots:
   - {fileID: 652426246}
   - {fileID: 904743708}
   - {fileID: 4243727515679640524}
+  - {fileID: 98534299}

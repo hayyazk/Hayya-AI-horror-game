@@ -14,6 +14,7 @@ public class GhostAIController : MonoBehaviour
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public PlayerCharacter Target => _target;
     public SightPerception SightPerception => _sightPerception;
+    public bool IsJumpscaring { get; private set; }
 
     public UnityEvent OnDespawn;
 
@@ -44,10 +45,18 @@ public class GhostAIController : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (IsJumpscaring) return;
+
         if (collision.gameObject.CompareTag("Player"))
         {
-            PlayerCharacter player = collision.gameObject.GetComponent<PlayerCharacter>();
-            player?.Death();
+            IsJumpscaring = true;
+
+            if (_navMeshAgent != null && _navMeshAgent.isOnNavMesh)
+            {
+                _navMeshAgent.ResetPath();
+            }
+
+            GameEventManager.Instance.TriggerEvent("KillerJumpscareEvent");
         }
     }
 }
