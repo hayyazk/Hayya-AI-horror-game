@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerCharacter : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class PlayerCharacter : MonoBehaviour
 
     public bool IsHiding {get; private set;}
 
+    public UnityEvent OnDeath;
+
     public void Awake()
     {
         Cursor.visible = false;
@@ -28,6 +31,7 @@ public class PlayerCharacter : MonoBehaviour
 
     public void Death()
     {
+        OnDeath?.Invoke();
         print("BOO!");
     }
 
