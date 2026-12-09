@@ -13,6 +13,7 @@ public class Flashlight : MonoBehaviour
     private void Awake()
     {
         _batteryLevel = _initialBatteryLevel;
+        HUDManager.Instance.BatteryLevelUI.SetBatteryFill(_batteryLevel, _initialBatteryLevel);
     }
     public void UseFlashlight()
     {
@@ -47,12 +48,15 @@ public class Flashlight : MonoBehaviour
                 _batteryLevel = 0;
                 _light.enabled = false;
             }
+
+            HUDManager.Instance.BatteryLevelUI.SetBatteryFill(_batteryLevel, _initialBatteryLevel);
         }
     }
 
     public void RefillBatteryLevel()
     {
         _batteryLevel = _initialBatteryLevel;
+        HUDManager.Instance.BatteryLevelUI.SetBatteryFill(_batteryLevel, _initialBatteryLevel);
     }
 
     private void Update()

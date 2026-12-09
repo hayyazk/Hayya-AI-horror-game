@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8987ef936ff21e7429a1b3ba72d86482
+guid: 01f6676cdaee59c48b339ed37375dc26
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Cinzel
+  - Alegreya SC
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

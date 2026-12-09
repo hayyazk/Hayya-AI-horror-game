@@ -108,6 +108,11 @@ public class PlayerCharacterMovement : MonoBehaviour
         {
             _isSprint = isSprint;
         }
+
+        if (isSprint)
+        {
+            HUDManager.Instance.StaminaUI.SetVisible(true);
+        }
     }
 
     public void Move()
