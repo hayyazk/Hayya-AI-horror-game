@@ -9,6 +9,7 @@ public class PlayerCharacterStamina : MonoBehaviour
     [SerializeField] private float _staminaRegenValue = 20;
     private float _currentStamina;
     [SerializeField] private PlayerCharacterMovement _characterMovement;
+    [SerializeField] private AudioSource _breathingAudio;
     
     private Coroutine _stopRegenStaminaCoroutine;
     private bool _isWaitingRegenStamina;
@@ -52,6 +53,7 @@ public class PlayerCharacterStamina : MonoBehaviour
         }
 
         HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+        _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
     }
 
     private IEnumerator StopRegenStaminaWait()
