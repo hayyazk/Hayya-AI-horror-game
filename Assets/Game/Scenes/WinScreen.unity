@@ -475,7 +475,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 800, y: 50}
+  m_SizeDelta: {x: 1200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &823385378
 MonoBehaviour:
@@ -497,7 +497,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Amirite
+  m_text: And another death in school. You wonder if you knew him.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 51245c2882c958c49a78124ed9e6f2ea, type: 2}
   m_sharedMaterial: {fileID: 8325046631516540347, guid: 51245c2882c958c49a78124ed9e6f2ea, type: 2}
@@ -524,13 +524,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 2
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -689,7 +689,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -100}
-  m_SizeDelta: {x: 500, y: 60}
+  m_SizeDelta: {x: 500, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &931389934
 MonoBehaviour:
@@ -712,10 +712,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.18593007, g: 0.2916745, b: 0.49685526, a: 1}
-    m_HighlightedColor: {r: 0.3254902, g: 0.4392157, b: 0.6666667, a: 1}
-    m_PressedColor: {r: 0.3249475, g: 0.44027773, b: 0.66666657, a: 1}
-    m_SelectedColor: {r: 0.18431373, g: 0.2901961, b: 0.49803922, a: 1}
+    m_NormalColor: {r: 0, g: 0.050980393, b: 0.27058825, a: 1}
+    m_HighlightedColor: {r: 0.18431373, g: 0.2901961, b: 0.49803925, a: 1}
+    m_PressedColor: {r: 0.18431373, g: 0.2901961, b: 0.49803925, a: 1}
+    m_SelectedColor: {r: 0, g: 0.050980397, b: 0.27058825, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -819,8 +819,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 150}
-  m_SizeDelta: {x: 1000, y: 200}
+  m_AnchoredPosition: {x: 0, y: 100}
+  m_SizeDelta: {x: 1200, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999434040
 MonoBehaviour:
@@ -842,7 +842,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: More Like Chases Adn DOESN'T Kill You
+  m_text: You Escaped School Alive
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 51245c2882c958c49a78124ed9e6f2ea, type: 2}
   m_sharedMaterial: {fileID: 8325046631516540347, guid: 51245c2882c958c49a78124ed9e6f2ea, type: 2}
@@ -869,8 +869,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 100
+  m_fontSizeBase: 100
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
