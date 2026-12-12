@@ -58,4 +58,9 @@ public class Door : MonoBehaviour, IInteractable
         _isOpen = false;
         OnDoorClose?.Invoke();
     }
+
+    public void ToggleLock(bool value)
+    {
+        _isLocked = value;
+    }
 }

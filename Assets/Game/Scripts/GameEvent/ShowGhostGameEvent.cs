@@ -3,6 +3,8 @@ using UnityEngine;
 public class ShowGhostGameEvent : GameEventBase
 {
     [SerializeField] private GameObject _ghostObject;
+    [SerializeField] private Animator _ghostAnimator;
+    [SerializeField] private string _animationTrigger;
     [SerializeField] private bool _isDestroyAfterFinished;
 
     public override void Trigger()
@@ -10,6 +12,10 @@ public class ShowGhostGameEvent : GameEventBase
         if (_ghostObject != null)
         {
             _ghostObject.SetActive(true);
+            if (_ghostAnimator != null && _animationTrigger != null)
+            {
+                _ghostAnimator.SetTrigger(_animationTrigger);
+            }
         }
         base.Trigger();
     }
