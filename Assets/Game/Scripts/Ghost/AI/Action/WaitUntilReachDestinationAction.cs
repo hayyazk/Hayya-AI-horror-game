@@ -34,7 +34,7 @@ public partial class WaitUntilReachDestinationAction : Action
             return Status.Running;
         }
 
-        if (agent.remainingDistance > agent.stoppingDistance + 0.5)
+        if (agent.remainingDistance > agent.stoppingDistance + 0.2)
         {
             return Status.Running;
         }

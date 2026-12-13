@@ -10,6 +10,7 @@ public class GhostAIController : MonoBehaviour
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private PlayerCharacter _target;
     [SerializeField] private SightPerception _sightPerception;
+    [SerializeField] private Transform _spawnPosition;
     public BehaviorGraphAgent BehaviorGraphAgent => _behaviorGraphAgent;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public PlayerCharacter Target => _target;
@@ -17,6 +18,12 @@ public class GhostAIController : MonoBehaviour
     public bool IsJumpscaring { get; private set; }
 
     public UnityEvent OnDespawn;
+
+    void Start()
+    {
+        BehaviorGraphAgent.SetVariableValue("LastSeenPosition", _spawnPosition.position);
+        SightPerception.LastSeenPosition = _spawnPosition.position;
+    }
 
     public void Despawn()
     {

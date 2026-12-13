@@ -8,7 +8,7 @@ public class SightPerception : MonoBehaviour
     [SerializeField] private float _viewAngle = 70f;
     [SerializeField] private LayerMask _targetLayer;
     public bool CanSeePlayer { get; private set; }
-    public Vector3 LastSeenPosition {get; private set;}
+    public Vector3 LastSeenPosition {get; set;}
 
     void Update()
     {
@@ -74,10 +74,8 @@ public class SightPerception : MonoBehaviour
  
         Gizmos.DrawWireSphere(_eyePosition.position, _viewDistance);
  
-        Vector3 left = Quaternion.Euler(0, -_viewAngle / 2, 0)
-                       * _eyePosition.forward;
-        Vector3 right = Quaternion.Euler(0, _viewAngle / 2, 0) 
-                       * _eyePosition.forward;
+        Vector3 left = Quaternion.Euler(0, -_viewAngle / 2, 0) * _eyePosition.forward;
+        Vector3 right = Quaternion.Euler(0, _viewAngle / 2, 0) * _eyePosition.forward;
  
         Gizmos.DrawRay(_eyePosition.position, left * _viewDistance);
         Gizmos.DrawRay(_eyePosition.position, right * _viewDistance);
