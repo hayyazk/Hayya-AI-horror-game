@@ -3202,7 +3202,7 @@ Transform:
   m_GameObject: {fileID: 22033323}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 11, y: 1.8000001, z: -3.05}
+  m_LocalPosition: {x: 6, y: 4.1, z: 12.95}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -76567,15 +76567,15 @@ PrefabInstance:
       objectReference: {fileID: 838735990}
     - target: {fileID: 2446937372435981451, guid: 764b3995f60a9bb4fa6b2fe2eb9c896d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2446937372435981451, guid: 764b3995f60a9bb4fa6b2fe2eb9c896d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.2
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 2446937372435981451, guid: 764b3995f60a9bb4fa6b2fe2eb9c896d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 2446937372435981451, guid: 764b3995f60a9bb4fa6b2fe2eb9c896d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -85537,15 +85537,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3786039236660421055, guid: dcb01fbb6efc8dc45abb2b40aab60545, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3786039236660421055, guid: dcb01fbb6efc8dc45abb2b40aab60545, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8000001
+      value: 4.1
       objectReference: {fileID: 0}
     - target: {fileID: 3786039236660421055, guid: dcb01fbb6efc8dc45abb2b40aab60545, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.05
+      value: 12.95
       objectReference: {fileID: 0}
     - target: {fileID: 3786039236660421055, guid: dcb01fbb6efc8dc45abb2b40aab60545, type: 3}
       propertyPath: m_LocalRotation.w
@@ -147486,6 +147486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character_Killer_01
       objectReference: {fileID: 0}
+    - target: {fileID: 2440032939943662883, guid: f5dd0c430879699469a17c4a3b14c6af, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3069042254080921497, guid: f5dd0c430879699469a17c4a3b14c6af, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12.050916
@@ -147629,6 +147633,7 @@ MonoBehaviour:
   _navMeshAgent: {fileID: 1458845866}
   _target: {fileID: 1198973108}
   _sightPerception: {fileID: 1458845863}
+  _spawnPosition: {fileID: 151699965}
   OnDespawn:
     m_PersistentCalls:
       m_Calls:
@@ -186123,7 +186128,7 @@ MonoBehaviour:
   OnEventFinished:
     m_PersistentCalls:
       m_Calls: []
-  _ghostObject: {fileID: 0}
+  _ghostObject: {fileID: 1458845860}
   _ghostAnimator: {fileID: 0}
   _animationTrigger: 
   _isDestroyAfterFinished: 0
