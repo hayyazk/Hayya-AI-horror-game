@@ -11,6 +11,7 @@ public class GhostAIController : MonoBehaviour
     [SerializeField] private PlayerCharacter _target;
     [SerializeField] private SightPerception _sightPerception;
     [SerializeField] private Transform _spawnPosition;
+    [SerializeField] private Animator _animator;
     public BehaviorGraphAgent BehaviorGraphAgent => _behaviorGraphAgent;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public PlayerCharacter Target => _target;
@@ -63,7 +64,47 @@ public class GhostAIController : MonoBehaviour
                 _navMeshAgent.ResetPath();
             }
 
-            GameEventManager.Instance.TriggerEvent("KillerJumpscareEvent");
+            // GameEventManager.Instance.TriggerEvent("KillerJumpscareEvent");
+        }
+    }
+
+    public void StartJumpscare()
+    {
+       StartCoroutine(JumpscareSequence());
+    }
+
+    private IEnumerator JumpscareSequence()
+    {
+        _target.Camera.SetCameraInputEnabled(false);
+        _target.Movement.SetEnabled(false);
+        _target.InteractDetector.SetEnabled(false);
+        _target.Camera.ResetCameraRotation();
+        _navMeshAgent.enabled = false;
+        _behaviorGraphAgent.enabled = false;
+
+        if (_target != null)
+        {
+            Vector3 jumpscarePosition = _target.Camera.transform.position - _target.transform.forward * 0.5f;
+            _navMeshAgent.Warp(jumpscarePosition);
+
+            Vector3 lookPosition = new Vector3(
+                _target.Camera.transform.position.x,
+                gameObject.transform.position.y, 
+                _target.Camera.transform.position.z
+            );
+            gameObject.transform.LookAt(lookPosition);
+        }
+
+        if (_animator != null)
+        {
+            _animator.SetTrigger("Attack");
+        }
+
+        yield return new WaitForSeconds(0.8f);
+
+        if (_target != null)
+        {
+            _target.Death();
         }
     }
 }

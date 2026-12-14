@@ -76626,6 +76626,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5513160620356715448, guid: 764b3995f60a9bb4fa6b2fe2eb9c896d, type: 3}
+      propertyPath: _sprintSpeed
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5513160620356715448, guid: 764b3995f60a9bb4fa6b2fe2eb9c896d, type: 3}
       propertyPath: _squatHeight
       value: 0.8
       objectReference: {fileID: 0}
@@ -147530,6 +147534,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8538459962029823643, guid: f5dd0c430879699469a17c4a3b14c6af, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 8968709200646870499, guid: f5dd0c430879699469a17c4a3b14c6af, type: 3}
       propertyPath: m_Controller
       value: 
@@ -147591,7 +147599,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 126
   m_CollisionDetection: 0
 --- !u!4 &1458845862 stripped
 Transform:
@@ -147616,7 +147624,7 @@ MonoBehaviour:
   _viewAngle: 180
   _targetLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 384
 --- !u!114 &1458845864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147634,6 +147642,7 @@ MonoBehaviour:
   _target: {fileID: 1198973108}
   _sightPerception: {fileID: 1458845863}
   _spawnPosition: {fileID: 151699965}
+  _animator: {fileID: 1458845868}
   OnDespawn:
     m_PersistentCalls:
       m_Calls:
@@ -147666,6 +147675,7 @@ MonoBehaviour:
   - rid: 11223016024310225
   - rid: 11223017469509717
   - rid: 11223017469509718
+  - rid: 11223033336299902
   m_OriginalGraph: {fileID: -6112643578775888089, guid: 34dfa12897f1d0d4ab6e75406c971bc5, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -147696,6 +147706,14 @@ MonoBehaviour:
           m_Value1: 2506695601287565025
         Name: Target
         m_Value: {fileID: 752718742}
+    - rid: 11223033336299902
+      type: {class: 'BlackboardVariable`1[[UnityEngine.Transform, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 16941177198762773241
+          m_Value1: 12908378853287123947
+        Name: SpawnPosition
+        m_Value: {fileID: 151699965}
 --- !u!195 &1458845866
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -147718,6 +147736,11 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!95 &1458845868 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8968709200646870499, guid: f5dd0c430879699469a17c4a3b14c6af, type: 3}
+  m_PrefabInstance: {fileID: 1458845859}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1460216388
 Mesh:
   m_ObjectHideFlags: 0
