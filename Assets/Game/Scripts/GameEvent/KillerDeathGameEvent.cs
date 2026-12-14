@@ -17,6 +17,8 @@ public class KillerDeathGameEvent : GameEventBase
 
     public override void Trigger()
     {
+        _killerController.IsDead = true;
+        
         if (_deathCoroutine != null)
         {
             StopCoroutine(_deathCoroutine);

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq.Expressions;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
@@ -12,11 +13,14 @@ public class GhostAIController : MonoBehaviour
     [SerializeField] private SightPerception _sightPerception;
     [SerializeField] private Transform _spawnPosition;
     [SerializeField] private Animator _animator;
+    [SerializeField] private AudioSource _chasingAudio;
+    [SerializeField] private AudioSource _jumpscareAudio;
     public BehaviorGraphAgent BehaviorGraphAgent => _behaviorGraphAgent;
     public NavMeshAgent NavMeshAgent => _navMeshAgent;
     public PlayerCharacter Target => _target;
     public SightPerception SightPerception => _sightPerception;
     public bool IsJumpscaring { get; private set; }
+    public bool IsDead { get; set; }
 
     public UnityEvent OnDespawn;
 
@@ -26,8 +30,17 @@ public class GhostAIController : MonoBehaviour
         SightPerception.LastSeenPosition = _spawnPosition.position;
     }
 
+    void Update()
+    {
+        if (SightPerception.CanSeePlayer && Target.IsHiding == false && _chasingAudio.isPlaying == false && IsDead == false)
+        {
+            _chasingAudio.Play();
+        }
+    }
+
     public void Despawn()
     {
+        _chasingAudio.Stop();
         StartCoroutine(DespawnAfterEndOfFrame());
     }
 
@@ -70,7 +83,8 @@ public class GhostAIController : MonoBehaviour
 
     public void StartJumpscare()
     {
-       StartCoroutine(JumpscareSequence());
+        _jumpscareAudio.Play();
+        StartCoroutine(JumpscareSequence());
     }
 
     private IEnumerator JumpscareSequence()
@@ -100,7 +114,7 @@ public class GhostAIController : MonoBehaviour
             _animator.SetTrigger("Attack");
         }
 
-        yield return new WaitForSeconds(0.8f);
+        yield return new WaitForSeconds(2f);
 
         if (_target != null)
         {
