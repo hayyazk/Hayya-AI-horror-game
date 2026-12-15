@@ -44,8 +44,8 @@ public class VengefulDialogueGameEvent : GameEventBase
         _player.Camera.ResetCameraRotation();
         _player.Camera.SetPanAxisValue(_playerPosition.eulerAngles.y);
         
-        // PLACEHOLDER
-        yield return new WaitForSeconds(2f);
+        DialogueManager.Instance.StartDialogue(4);
+        yield return new WaitForSeconds(35f);
 
         Finish();
     }

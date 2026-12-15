@@ -23,9 +23,4 @@ public class CrosshairUI : MonoBehaviour
             _crosshairImage.color = _normalColor;
         }
     }
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

@@ -6,6 +6,7 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private BatteryLevelUI _batteryLevelUI;
     [SerializeField] private InteractionInfoUI _interactionInfoUI;
     [SerializeField] private CrosshairUI _crosshairUI;
+    [SerializeField] private DialogueUI _dialogueUI;
 
     private static HUDManager _instance;
 
@@ -15,6 +16,7 @@ public class HUDManager : MonoBehaviour
     public BatteryLevelUI BatteryLevelUI => _batteryLevelUI;
     public InteractionInfoUI InteractionInfoUI => _interactionInfoUI;
     public CrosshairUI CrosshairUI => _crosshairUI;
+    public DialogueUI DialogueUI => _dialogueUI;
 
     void Awake()
     {
@@ -32,5 +34,6 @@ public class HUDManager : MonoBehaviour
         _staminaUI.SetVisible(false);
         _batteryLevelUI.SetVisible(false);
         _interactionInfoUI.SetVisible(false);
+        _dialogueUI.SetVisisble(false);
     }
 }
