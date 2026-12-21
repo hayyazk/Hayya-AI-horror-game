@@ -28,15 +28,6 @@ public class PlayerCharacter : MonoBehaviour
     {
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
-
-        StartCoroutine(StartingDialogue());
-    }
-
-    private IEnumerator StartingDialogue()
-    {
-        yield return new WaitForSeconds(1f);
-
-        DialogueManager.Instance.StartDialogue(1);
     }
 
     public void Death()

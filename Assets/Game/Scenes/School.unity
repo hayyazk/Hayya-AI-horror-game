@@ -94887,6 +94887,7 @@ Transform:
   - {fileID: 250831601}
   - {fileID: 1160999172}
   - {fileID: 1213086329}
+  - {fileID: 574195499}
   m_Father: {fileID: 2087759448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &357637252
@@ -106810,6 +106811,18 @@ MonoBehaviour:
           m_StringArgument: GameEvent_ShowKiller
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1634894668}
+        m_TargetAssemblyTypeName: SaveCheckpoint, Assembly-CSharp
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: GameEvent_ShowKiller
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!65 &397423924
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -114137,6 +114150,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7523840651084401513, guid: b3542be22df099e41937c32a83d71ded, type: 3}
       propertyPath: m_Name
+      value: Flashlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 7523840651084401513, guid: b3542be22df099e41937c32a83d71ded, type: 3}
+      propertyPath: m_TagString
       value: Flashlight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -158286,6 +158303,90 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5777661685648702632, guid: 4e23b165d975c694a947fd90e27b91a0, type: 3}
   m_PrefabInstance: {fileID: 573386727}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &574195498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 574195499}
+  - component: {fileID: 574195501}
+  - component: {fileID: 574195500}
+  m_Layer: 8
+  m_Name: TriggerBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &574195499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574195498}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.67, y: 3.5, z: -0.23}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356887916}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &574195500
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574195498}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &574195501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 574195498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a8bbb3c1cf2a274f81a94754b12a37f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _autoActive: 1
+  _tag: Player
+  _isOneTime: 1
+  OnTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1978857811}
+        m_TargetAssemblyTypeName: DialogueManager, Assembly-CSharp
+        m_MethodName: StartDialogue
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!43 &575403319
 Mesh:
   m_ObjectHideFlags: 0
@@ -364411,6 +364512,18 @@ MonoBehaviour:
           m_StringArgument: GameEvent_ShowKiller
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1634894668}
+        m_TargetAssemblyTypeName: SaveCheckpoint, Assembly-CSharp
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: GameEvent_ShowKiller
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!65 &1428946443
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -421901,6 +422014,51 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!1 &1634894667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1634894669}
+  - component: {fileID: 1634894668}
+  m_Layer: 0
+  m_Name: SaveCheckpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1634894668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634894667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deda98cae48a11046b52a7c1b3b0f784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1198973108}
+--- !u!4 &1634894669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634894667}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.995208, y: 0.58677894, z: 6.295807}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1634990412
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -553922,3 +554080,4 @@ SceneRoots:
   - {fileID: 1069495215}
   - {fileID: 920548392}
   - {fileID: 1978857812}
+  - {fileID: 1634894669}

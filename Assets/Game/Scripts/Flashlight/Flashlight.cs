@@ -9,6 +9,7 @@ public class Flashlight : MonoBehaviour
     private float _batteryLevel;
     public bool HasFlashlight => _owner.Inventory.CheckItem("Flashlight_001");
     public bool HasBattery => _batteryLevel > 0;
+    public float BatteryLevel => _batteryLevel;
 
     private void Awake()
     {
@@ -63,5 +64,11 @@ public class Flashlight : MonoBehaviour
     {
         UpdateFlashlightRotation();
         UpdateBatteryLevel();
+    }
+
+    public void ApplyBatteryLevel(float batteryLevel)
+    {
+        _batteryLevel = batteryLevel;
+        HUDManager.Instance.BatteryLevelUI.SetBatteryFill(_batteryLevel, _initialBatteryLevel);
     }
 }
