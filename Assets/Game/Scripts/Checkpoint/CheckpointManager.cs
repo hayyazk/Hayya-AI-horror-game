@@ -47,29 +47,31 @@ public class CheckpointManager : MonoBehaviour
 
     private IEnumerator RestorePlayerNextFrame()
     {
+        yield return null;
+
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         player.transform.position = CheckpointPosition;
 
-        yield return null;
-
         PlayerCharacter character = player.GetComponent<PlayerCharacter>();
-
+        print(HasFlashlight);
         if (HasFlashlight)
         {
             GameObject flashlight = GameObject.FindGameObjectWithTag("Flashlight");
             flashlight.GetComponent<Item>().Pickup(character);
             character.Flashlight.ApplyBatteryLevel(FlashlightBattery);
+
+            print(character.Flashlight.HasFlashlight + " " + character.Flashlight.BatteryLevel);
         }
     }
 
     public void SaveCheckpoint(Vector3 checkpointPosition, bool hasFlashlight, float flashlightBattery)
     {
         HasCheckpoint = true;
+        print(checkpointPosition + " " + hasFlashlight + " " + flashlightBattery);
         CheckpointPosition = checkpointPosition;
         HasFlashlight = hasFlashlight;
         FlashlightBattery = flashlightBattery;
     }
-
     public void ClearCheckpoint()
     {
         HasCheckpoint = false;
